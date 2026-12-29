@@ -1,0 +1,22 @@
+# College Admission System
+
+A web-based College Admission System built with Python Django.
+
+## Features
+- Online Application Form
+- Document Upload & Verification
+- Merit List Generation with Course Filter
+- Fee Payment with Receipt
+- Student Enrollment
+- Admission Dashboard
+- Reports & Analytics - Total Applications, Fees Collected
+
+## Technologies
+- Python, Django, HTML, CSS
+- SQLite Database
+
+## How to Run
+```bash
+pip install django
+python manage.py migrate
+python manage.py runserver
