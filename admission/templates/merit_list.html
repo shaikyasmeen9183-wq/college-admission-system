@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Merit List 🏆</h1>
+
+<form method="GET">
+  <select name="course">
+    <option value="">All Courses</option>
+    {% for c in courses %}
+    <option value="{{ c.id }}" {% if selected_course == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Filter</button>
+</form>
+<br>
+
+<table border="1" cellpadding="10">
+<tr><th>Rank</th><th>Name</th><th>Course</th><th>Marks</th><th>Status</th></tr>
+{% for app in applications %}
+<tr>
+  <td>{{ forloop.counter }}</td>
+  <td>{{ app.student_name }}</td>
+  <td>{{ app.course.name }}</td>
+  <td><b>{{ app.marks }}</b></td>
+  <td>{{ app.status }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

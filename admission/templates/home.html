@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h1>Welcome to ABC College 🎓</h1>
+<p>Admissions Open for 2026-27. Choose your course below:</p>
+
+{% for course in courses %}
+<div class="card">
+    <h2>{{ course.name }}</h2>
+    <p><b>Duration:</b> {{ course.duration }} | <b>Fees:</b> ₹{{ course.fees }}</p>
+    <p>{{ course.description }}</p>
+    <a href="/apply/" class="btn">Apply Now</a>
+</div>
+{% endfor %}
+
+{% endblock %}

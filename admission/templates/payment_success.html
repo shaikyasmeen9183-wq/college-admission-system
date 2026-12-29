@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Payment Successful! ✅</h1>
+<p>Student: <b>{{ app.student_name }}</b></p>
+<p>Course: <b>{{ app.course.name }}</b></p>
+<p>Amount Paid: <b>₹{{ payment.amount }}</b></p>
+<p>Payment ID: <b>{{ payment.payment_id }}</b></p>
+<p>Status: <b>{{ app.status }}</b></p>
+<a href="/dashboard/">Back to Dashboard</a>
+{% endblock %}

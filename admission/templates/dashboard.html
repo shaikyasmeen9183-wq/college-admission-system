@@ -1,0 +1,35 @@
+<h1>Admission Dashboard</h1>
+
+<h3>Reports & Analytics</h3>
+<p>Total Applications: {{ total }}</p>
+<p>Approved: {{ approved }} | Enrolled: {{ enrolled }} | Pending: {{ pending }}</p>
+<p>Total Fees Collected: ₹{{ total_fees }}</p>
+<hr>
+
+{% for app in applications %}
+<div class="card">
+<h3>{{ app.student_name }} - {{ app.course }}</h3>
+<p>Email: {{ app.email }} | Phone: {{ app.phone }}</p>
+<p>Marks: {{ app.marks }}</p>
+<p>Status: <b>{{ app.status }}</b></p>
+
+{% if app.document %}
+<p>Document: <a href="{{ app.document.url }}" target="_blank">View Document</a></p>
+{% if app.is_verified %}
+<p>✅ Verified</p>
+{% else %}
+<a href="{% url 'verify_document' app.id %}">Verify Document</a>
+{% endif %}
+{% else %}
+<p>Document: Not Uploaded</p>
+{% endif %}
+
+<br>
+<a href="{% url 'make_payment' app.id %}">Pay</a>
+
+{% if app.status == 'Approved' %}
+<a href="{% url 'enroll_student' app.id %}">Enroll</a>
+{% endif %}
+</div>
+<hr>
+{% endfor %}
